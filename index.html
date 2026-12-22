@@ -268,12 +268,12 @@
     .hero-visual:after,.intro-art:after,.intro-art:before,
     .hero-visual .phone-wrap:after,.intro-art .phone-wrap:after,
     .hero-visual .phone-wrap:before,.intro-art .phone-wrap:before { display:none !important; }
-    .shelf { position:absolute; height:auto; z-index:3; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-drag:none; transform:rotate(var(--r));
+    .shelf { position:absolute; height:auto; z-index:3; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-drag:none; transform:rotate(var(--r)); animation:suz 6s ease-in-out infinite alternate;
       box-shadow:0 14px 18px -10px rgba(60,30,0,.25); }
     .shelf.far { z-index:0; opacity:.85; filter:blur(1.5px); }
     @keyframes suz { from { translate:0 -9px; } to { translate:0 9px; } }
     @media (prefers-reduced-motion:reduce) { .shelf { animation:none; } }
-    @media (max-width:620px) { .shelf { scale:.62; } .shelf.far { display:none; }
+    @media (max-width:620px) { .shelf { scale:.62; } 
       .shelf.L { left:calc(50% - 200px) !important; } .shelf.R { left:calc(50% + 95px) !important; } }
 
   </style>
