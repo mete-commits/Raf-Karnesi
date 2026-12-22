@@ -293,14 +293,28 @@
   <meta name="twitter:image" content="https://rafkarnesi.com/og-image.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Raf Karnesi","operatingSystem":"Android","applicationCategory":"ShoppingApplication","description":"Market ürünlerini gerçek kullanıcıların puan ve yorumlarıyla karşılaştır. Rafın önünde karar vermek için Raf Karnesi'ni ücretsiz dene.","url":"https://rafkarnesi.com/","downloadUrl":"https://play.google.com/store/apps/details?id=com.tadinasil.app","installUrl":"https://play.google.com/store/apps/details?id=com.tadinasil.app","inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
 <meta name="google-site-verification" content="3x4AJ-MXjLSmy3dD-cWorsnYWeWSxSbR9Q2AZOfwUi0" />
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5JJ37TDVW"></script>
+<!-- Google Analytics: yalnızca ziyaretçi kabul ederse yüklenir -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-Q5JJ37TDVW');
+  function rkAnalytics(){
+    if(window.gtag) return;
+    var s=document.createElement('script'); s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-Q5JJ37TDVW';
+    document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments);};
+    gtag('js', new Date());
+    gtag('config', 'G-Q5JJ37TDVW');
+  }
+  try{ if(localStorage.getItem('rk_cerez')==='evet') rkAnalytics(); }catch(e){}
 </script>
+<style>
+  .cerez{position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;background:#fffaf5;border:1px solid #f1dfcd;border-radius:16px;color:#3b2a1a;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(60,35,10,.14)}
+  .cerez[hidden]{display:none}
+  .cerez p{margin:0;flex:1 1 240px}
+  .cerez a{color:#c85200;text-decoration:underline}
+  .cerez button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid #ee6200;background:transparent;color:#c85200;font:inherit;font-weight:700;cursor:pointer}
+  .cerez button.ok{background:#ee6200;color:#fff}
+</style>
 </head>
 <body>
   <header>
@@ -323,7 +337,7 @@
           <h1>Almadan<br><span>önce bak.</span></h1>
           <p class="hero-copy">Raf Karnesi, market ürünlerini gerçek kullanıcı puan ve yorumlarıyla karşılaştıran bir mobil uygulamadır.</p>
           <div class="actions">
-            <a class="button orange" href="https://www.instagram.com/raf_karnesi/" target="_blank" rel="noopener">Hemen indir <span>↗</span></a>
+            <a class="button orange" href="https://play.google.com/store/apps/details?id=com.tadinasil.app" target="_blank" rel="noopener">Hemen indir <span>↗</span></a>
             <a class="button outline" href="https://www.instagram.com/raf_karnesi/" target="_blank" rel="noopener">Instagram'da takip et</a>
           </div>
         </div>
@@ -447,6 +461,7 @@
       <div class="footer-right">
         <span class="copyright">© 2026 Raf Karnesi</span>
         <a href="https://mete-commits.github.io/tadinasil/" target="_blank" rel="noopener">Gizlilik</a>
+        <a href="#" id="cerez-ac">Çerez tercihi</a>
         <a href="https://www.instagram.com/raf_karnesi/" target="_blank" rel="noopener">Instagram ↗</a>
         <a href="https://play.google.com/store/apps/details?id=com.tadinasil.app" target="_blank" rel="noopener">Play Store ↗</a>
       </div>
@@ -596,6 +611,31 @@
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { setup(); wake(); }, 200); });
     if (document.readyState === 'complete') setup(); else addEventListener('load', setup);
   });
+})();
+</script>
+<div class="cerez" id="cerez" role="region" aria-label="Çerez tercihi" hidden>
+  <p>Ziyaretleri saymak için Google Analytics çerezi kullanmak istiyoruz. <a href="https://mete-commits.github.io/tadinasil/#site-cerez" target="_blank" rel="noopener">Ayrıntılar</a></p>
+  <button type="button" data-cerez="hayir">Reddet</button>
+  <button type="button" class="ok" data-cerez="evet">Kabul et</button>
+</div>
+<script>
+(function(){
+  var kutu=document.getElementById('cerez'), secim=null;
+  try{ secim=localStorage.getItem('rk_cerez'); }catch(e){}
+  if(!secim) kutu.hidden=false;
+  kutu.addEventListener('click',function(ev){
+    var v=ev.target.getAttribute('data-cerez'); if(!v) return;
+    try{ localStorage.setItem('rk_cerez',v); }catch(e){}
+    kutu.hidden=true;
+    if(v==='evet'){ window['ga-disable-G-Q5JJ37TDVW']=false; rkAnalytics(); return; }
+    window['ga-disable-G-Q5JJ37TDVW']=true;
+    document.cookie.split(';').forEach(function(c){
+      var ad=c.split('=')[0].trim(); if(ad.indexOf('_ga')!==0) return;
+      var son=ad+'=; Max-Age=0; path=/';
+      document.cookie=son; document.cookie=son+'; domain=.'+location.hostname.replace(/^www\./,'');
+    });
+  });
+  document.getElementById('cerez-ac').addEventListener('click',function(ev){ ev.preventDefault(); kutu.hidden=false; });
 })();
 </script>
 </body>
